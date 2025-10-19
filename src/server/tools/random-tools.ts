@@ -2,10 +2,8 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 
 export class RandomTools {
-  constructor(private readonly server: McpServer) {}
-
-  start(): void {
-    this.server.registerTool(
+  static start(server: McpServer): void {
+    server.registerTool(
       "roll-dice",
       {
         title: "Roll Dice",
