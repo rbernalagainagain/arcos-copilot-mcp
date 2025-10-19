@@ -1,10 +1,12 @@
 {
   "name": "arsos-copilot-mcp",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "main": "dist/index.js",
   "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "tsc",
+    "prepublishOnly": "npm run build"
   },
   "bin": {
     "arsos-copilot-mcp": "./dist/server/server.js"

@@ -11,3 +11,15 @@ const server = new McpServer({
 RandomTools.start(server);
 
 await server.connect(new StdioServerTransport());
+
+
+// "ARSOS Copilot": {
+//   "command": "/Users/rbernalber/.volta/bin/npx",
+//     "args": [
+//     "tsx",
+//     "/Users/rbernalber/Workspaces/arsos-copilot-mcp/src/server/server.ts"
+//   ],
+//     "env": {
+//     "NODE_OPTIONS": "--no-deprecation"
+//   }
+// },  
