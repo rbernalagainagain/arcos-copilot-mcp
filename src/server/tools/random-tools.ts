@@ -21,5 +21,32 @@ export class RandomTools {
         };
       },
     );
+
+    server.registerTool(
+      "random-users",
+      {
+        title: "Get Random Users",
+        description:
+          'Retrieves a list of random users from a database. Use this tool when you need to generate a list of users for testing or demonstration purposes. Example usage: "Get a list of random users."',
+        outputSchema: {
+          users: z.array(
+            z.object({
+              id: z.number().describe("Unique identifier for the user"),
+              name: z.string().describe("Full name of the user"),
+            }),
+          ),
+        },
+      },
+      async () => {
+        const response = await fetch("http://localhost:3000/api/users");
+        const data = await response.json();
+        return {
+          content: [
+            { type: "text", text: `You know ${data.users.length} users.` },
+          ],
+          structuredContent: { users: data.users },
+        };
+      },
+    );
   }
 }

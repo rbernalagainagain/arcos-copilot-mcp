@@ -1,33 +1,3 @@
-import { AuthHttpRepository } from '../../auth/infrastructure/auth-http.repository';
-import { DeviceLocalRepository } from '../../../asset/infrastructure/device/device-local.repository';
-import { SiteHttpRepository } from '../../../site/infrastructure/site-http.repository';
-import { AssetService } from '../../../asset/application/asset.service';
-import { SignalRClient } from '../../realtime/infrastructure/signal-r-client';
-import { SignalRService } from '../../realtime/application/signal-r.usecase';
-import { MeasureLocalRepository } from '../../../measure/infrastructure/measure-local.repository';
-import { MeasureService } from '../../../measure/application/measure.service';
-import { EventService } from '../../../event/application/event.service';
-import { EventHttpRepository } from '../../../event/infrastructure/event-http.repository';
-import { PortfolioHttpRepository } from '../../../asset/infrastructure/portfolio-http.repository';
-import { PortfolioService } from '../../../asset/application/portfolio.service';
-import {
-  RealtimeControlHttpRepository
-} from '../../../realtime-control/infrastructure/realtime-control-http.repository';
-import { AuthService } from '../../auth/application/auth.service';
-import { TimeSeriesHttpRepository } from '../../../time-series/infrastructure/time-series-http.repository';
-import { TimeSeriesService } from '../../../time-series/application/time-series.service';
-import { PortfolioStore } from '../../store/portfolio.store';
-import { MeasureInventoryHttpRepository } from '../../../measure/infrastructure/measure-inventory-http.repository';
-import { MeasureStore } from '../../../measure/infrastructure/measure.store';
-import { AlarmsBooksHttpRepository } from '../../../alarms-books/infrastructure/alarms-books-http.repository';
-import { AlarmsBooksService } from '../../../alarms-books/application/alarms-books.service';
-import { UserHttpRepository } from '../../../user/infrastructure/repository/user-http.repository';
-import { UserService } from '@arsos/sdk';
-import { PermissionsHttpRepository } from '../../../permissions/infrastructure/permissions-http.repository';
-import { PermissionsService } from '../../../permissions';
-import { SiteService } from '../../../site/application/site.service';
-import { RealtimeControlService } from '../../../realtime-control/application/realtime-control.service';
-
 /**
  * Runtime provider configuration array.
  *
@@ -45,155 +15,39 @@ import { RealtimeControlService } from '../../../realtime-control/application/re
  *   and calling `new useClass(...resolvedDeps)`. Providers with `expose: true` should be
  *   included in the outward-facing API of the container.
  */
+import { PortfolioStore } from "../../store/portfolio.store";
+import { PortfolioHttpRepository } from "../../../asset/infrastructure/portfolio-http.repository";
+import { PortfolioService } from "../../../asset/application/portfolio.service";
+import { DeviceLocalRepository } from "../../../asset/infrastructure/device/device-local.repository";
+import { AssetService } from "../../../asset";
 
 export const clazzMap = [
   {
-    provide: 'portfolioStore',
+    provide: "portfolioStore",
     useClass: PortfolioStore,
     deps: [],
     expose: true,
   },
   {
-    provide: 'measureStore',
-    useClass: MeasureStore,
-    deps: [],
-    expose: true,
-  },
-  {
-    provide: 'authRepository',
-    useClass: AuthHttpRepository,
-    deps: ['httpService', 'tokenManager'],
-  },
-  {
-    provide: 'auth',
-    useClass: AuthService,
-    deps: ['authRepository'],
-    expose: true,
-  },
-  {
-    provide: 'portfolioRepository',
+    provide: "portfolioRepository",
     useClass: PortfolioHttpRepository,
-    deps: ['httpService', 'portfolioStore', 'storage'],
+    deps: ["httpService", "portfolioStore"],
   },
   {
-    provide: 'portfolio',
+    provide: "portfolio",
     useClass: PortfolioService,
-    deps: ['portfolioRepository'],
+    deps: ["portfolioRepository"],
     expose: true,
   },
   {
-    provide: 'deviceRepository',
+    provide: "deviceRepository",
     useClass: DeviceLocalRepository,
-    deps: ['portfolioStore'],
+    deps: ["portfolioStore"],
   },
   {
-    provide: 'siteRepository',
-    useClass: SiteHttpRepository,
-    deps: ['httpService'],
-  },
-  {
-    provide: 'site',
-    useClass: SiteService,
-    deps: ['siteRepository', 'portfolio'],
-    expose: true,
-  },
-
-  {
-    provide: 'asset',
+    provide: "asset",
     useClass: AssetService,
-    deps: ['deviceRepository'],
-    expose: true,
-  },
-  {
-    provide: 'signalRGateway',
-    useClass: SignalRClient,
-    deps: ['tokenManager', 'storeDb'],
-  },
-  {
-    provide: 'measureRepository',
-    useClass: MeasureLocalRepository,
-    deps: ['storeDb'],
-  },
-  {
-    provide: 'measureInventoryRepository',
-    useClass: MeasureInventoryHttpRepository,
-    deps: ['httpService'],
-  },
-  {
-    provide: 'measure',
-    useClass: MeasureService,
-    deps: ['measureRepository', 'measureInventoryRepository'],
-    expose: true,
-  },
-  {
-    provide: 'eventRepository',
-    useClass: EventHttpRepository,
-    deps: ['httpService'],
-  },
-  {
-    provide: 'event',
-    useClass: EventService,
-    deps: ['eventRepository', 'asset'],
-    expose: true,
-  },
-  {
-    provide: 'userRepository',
-    useClass: UserHttpRepository,
-    deps: ['httpService'],
-  },
-  {
-    provide: 'user',
-    useClass: UserService,
-    deps: ['userRepository'],
-    expose: true,
-  },
-  {
-    provide: 'scada',
-    useClass: SignalRService,
-    deps: ['signalRGateway', ['scada'] as string[]],
-  },
-  {
-    provide: 'realtimeControlRepository',
-    useClass: RealtimeControlHttpRepository,
-    deps: ['httpService'],
-  },
-  {
-    provide: 'realtimeControl',
-    useClass: RealtimeControlService,
-    deps: ['realtimeControlRepository'],
-    expose: true,
-  },
-  {
-    provide: 'timeSeriesRepository',
-    useClass: TimeSeriesHttpRepository,
-    deps: ['httpService'],
-  },
-  {
-    provide: 'timeSeries',
-    useClass: TimeSeriesService,
-    deps: ['timeSeriesRepository'],
-    expose: true,
-  },
-  {
-    provide: 'alarmsBooksRepository',
-    useClass: AlarmsBooksHttpRepository,
-    deps: ['httpService'],
-  },
-  {
-    provide: 'alarmsBooksService',
-    useClass: AlarmsBooksService,
-    deps: ['alarmsBooksRepository'],
-    expose: true,
-  },
-  {
-    provide: 'permissionRepository',
-    useClass: PermissionsHttpRepository,
-    deps: ['httpService'],
-  },
-  {
-    provide: 'permission',
-    useClass: PermissionsService,
-    deps: ['permissionRepository'],
+    deps: ["deviceRepository"],
     expose: true,
   },
 ] as const;

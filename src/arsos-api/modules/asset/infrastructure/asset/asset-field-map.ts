@@ -1,7 +1,7 @@
-import { EntityField } from '../entity-fields';
-import { NestedKeyOf } from '../../../core/types/nested-keys';
+import type { EntityField } from '../entity-fields';
+import type { NestedKeyOf } from '../../../core/types/nested-keys';
 
-import { AssetPartial } from '../../domain/asset/asset-partial';
+import type { AssetPartial } from '../../domain/asset/asset-partial';
 
 export const assetFieldMap: Record<EntityField, NestedKeyOf<AssetPartial>> = {
   controlSystem: 'controlSystem',

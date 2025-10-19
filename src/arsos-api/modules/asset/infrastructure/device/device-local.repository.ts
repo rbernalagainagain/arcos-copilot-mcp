@@ -1,8 +1,8 @@
-import { DeviceRepository } from '../../domain/device/device.repository';
-import { AssetPath } from '@arsos/sdk';
-import { Device } from '../../domain/device/device';
-import { map, Observable } from 'rxjs';
-import { PortfolioStore } from '../../../core/store/portfolio.store';
+import type { DeviceRepository } from "../../domain/device/device.repository";
+import type { Device } from "../../domain/device/device";
+import { map, Observable } from "rxjs";
+import { PortfolioStore } from "../../../core/store/portfolio.store";
+import type { AssetPath } from "../../../core/types/asset-path";
 
 export class DeviceLocalRepository implements DeviceRepository {
   constructor(private readonly portfolioStore: PortfolioStore) {}

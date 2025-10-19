@@ -1,4 +1,4 @@
-import { Device } from './device/device';
+import type { Device } from './device/device';
 
 export interface Portfolio {
   tenant: {

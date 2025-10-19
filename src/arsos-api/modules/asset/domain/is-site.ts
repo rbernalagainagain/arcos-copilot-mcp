@@ -1,5 +1,5 @@
 import { DeviceTypeEnum } from '../../core/types/device-type';
-import { DeviceType } from './device/device-type';
+import type { DeviceType } from './device/device-type';
 
 export function isSite(type: DeviceType): boolean {
   return (

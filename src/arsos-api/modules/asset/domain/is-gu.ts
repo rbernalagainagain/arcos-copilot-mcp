@@ -1,4 +1,4 @@
-import { DeviceType } from './device/device-type';
+import type { DeviceType } from './device/device-type';
 import { DeviceTypeEnum } from '../../core/types/device-type';
 
 export function isGU(type: DeviceType): boolean {

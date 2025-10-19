@@ -1,9 +1,6 @@
-import { Client } from './client';
-import type { ArsosSdkOptions } from './types/arsos-sdk-options';
-import { RepositoryManager } from './repository-manager/repository-manager';
-import { LocalStorage } from './storage/local-storage';
-import { TokenManager } from './storage/token-manager';
-import { StoreDb } from '../store/store.db';
+import { Client } from "./client";
+import type { ArsosSdkOptions } from "./types/arsos-sdk-options";
+import { RepositoryManager } from "./repository-manager/repository-manager";
 
 /**
  * Represents the Arsos SDK for interacting with its services.
@@ -21,30 +18,14 @@ export class ArsosSdk {
    *
    * @param options - Options required to initialize the SDK, including the HTTP service.
    */
-  private constructor({
-    httpService,
-    storage,
-    realtimeConfig,
-  }: ArsosSdkOptions) {
+  private constructor({ httpService }: ArsosSdkOptions) {
     if (!httpService) {
-      throw new Error('HttpService is required to configure ArsosSdk');
-    }
-
-    if (storage && storage !== 'localStorage' && storage !== 'sessionStorage') {
-      throw new Error(
-        `Invalid storage option provided: ${storage}. Use 'localStorage' or 'sessionStorage'.`,
-      );
+      throw new Error("HttpService is required to configure ArsosSdk");
     }
 
     this.client = new Client({
       httpService,
       repositoryManager: new RepositoryManager(),
-      storage: new LocalStorage(
-        storage === 'localStorage' ? localStorage : sessionStorage,
-      ),
-      tokenManager: new TokenManager(),
-      storeDb: new StoreDb(),
-      realtimeConfig,
     });
   }
 

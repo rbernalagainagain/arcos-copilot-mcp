@@ -1,5 +1,5 @@
-import { StoreLocal } from './store.local';
-import { Device } from '../../asset/domain/device/device';
+import { StoreLocal } from "./store.local";
+import type { Device } from "../../asset/domain/device/device";
 
 export class PortfolioStore extends StoreLocal<{
   portfolio: Map<string, Device[]>;

@@ -1,9 +1,10 @@
-import { Asset } from '@arsos/sdk';
-import { DeviceRepository } from '../domain/device/device.repository';
-import { Observable } from 'rxjs';
-import { map } from 'rxjs/operators';
-import { DeviceAdapter } from '../domain/device/device.adapter';
-import { DeviceTypeEnum } from '../../core/types/device-type';
+import { Observable } from "rxjs";
+import { map } from "rxjs/operators";
+import { DeviceAdapter } from "../domain/device/device.adapter";
+import { DeviceTypeEnum } from "../../core/types/device-type";
+import type { DeviceRepository } from "../domain/device/device.repository";
+import type { Asset } from "../domain/asset/asset";
+import type { Device } from "../domain/device/device";
 
 export class AssetService {
   constructor(private readonly deviceRepository: DeviceRepository) {}
@@ -17,7 +18,9 @@ export class AssetService {
       .getDeviceByPath(path)
       .pipe(
         map((devices) =>
-          devices.length > 0 ? new DeviceAdapter().toAsset(devices[0]) : null,
+          devices.length > 0
+            ? new DeviceAdapter().toAsset(devices[0] as Device)
+            : null,
         ),
       );
   }

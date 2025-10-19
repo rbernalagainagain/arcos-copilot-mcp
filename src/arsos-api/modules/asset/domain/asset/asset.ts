@@ -1,5 +1,5 @@
-import { Currency } from '../../../core/types/currency';
-import { DeviceType } from '../device/device-type';
+import type { Currency } from '../../../core/types/currency';
+import type { DeviceType } from '../device/device-type';
 
 interface AssetTsoGridCodes {
   po92regulation: null | 'none' | 'local' | 'remote';

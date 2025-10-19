@@ -1,9 +1,9 @@
-import { PortfolioRepository } from '../domain/portfolio.repository';
-import { HttpService } from '@arsos/sdk';
-import { Device } from '../domain/device/device';
-import { PortfolioAdapter } from './portfolio.adapter';
-import { PortfolioDto } from './portfolio-dto';
-import { PortfolioStore } from '../../core/store/portfolio.store';
+import type { PortfolioRepository } from "../domain/portfolio.repository";
+import type { Device } from "../domain/device/device";
+import type { PortfolioDto } from "./portfolio-dto";
+import type { PortfolioStore } from "../../core/store/portfolio.store";
+import type { HttpService } from "../../core/types/http.service";
+import { PortfolioAdapter } from "./portfolio.adapter";
 
 export class PortfolioHttpRepository implements PortfolioRepository {
   private portfolioHash: number | null = null;
@@ -15,7 +15,7 @@ export class PortfolioHttpRepository implements PortfolioRepository {
 
   async seedPortfolio(): Promise<void> {
     const dto = await this.http.get<PortfolioDto>(
-      '/api/arsos-api/asset/portfolio',
+      "/api/arsos-api/asset/portfolio",
     );
     const portfolio = new PortfolioAdapter().toModel(dto);
     // TODO only to test display **remove**
@@ -55,7 +55,7 @@ export class PortfolioHttpRepository implements PortfolioRepository {
     }
     const { hash } = await this.http.get<{
       hash: number;
-    }>('/api/arsos-api/asset/portfolio?hashOnly=true');
+    }>("/api/arsos-api/asset/portfolio?hashOnly=true");
     return localHash !== hash;
   }
 }

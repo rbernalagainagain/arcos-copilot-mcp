@@ -1,10 +1,33 @@
-import axios, { type AxiosInstance, type AxiosRequestConfig, type ResponseType } from "axios";
+import axios, {
+  type AxiosInstance,
+  type AxiosRequestConfig,
+  type ResponseType,
+} from "axios";
 import type { HttpService, HttpRequestOptions } from "../../arsos-api";
+import * as path from "path";
+import * as os from "os";
+import * as fs from "fs/promises"; // ← Cambiar a fs/promises
 
-/**
- * Axios-based implementation of HttpService.
- * Supports params, headers, responseType, and a fallback handler executed on failure.
- */
+const TOKEN_FILE = path.join(os.tmpdir(), "arsos-token.json");
+
+async function getArsosToken() {
+  try {
+    const data = await fs.readFile(TOKEN_FILE, "utf8");
+    const tokenData = JSON.parse(data);
+
+    if (!tokenData.token) {
+      return { success: false, error: "TOKEN_NOT_FOUND" };
+    }
+
+    return { success: true, token: tokenData.token };
+  } catch (error: any) {
+    if (error.code === "ENOENT") {
+      return { success: false, error: "TOKEN_FILE_NOT_FOUND" };
+    }
+    return { success: false, error: "TOKEN_READ_ERROR" };
+  }
+}
+
 export class AxiosHttpService implements HttpService {
   private readonly instance: AxiosInstance;
 
@@ -14,7 +37,7 @@ export class AxiosHttpService implements HttpService {
 
   async get<T>(url: string, options?: HttpRequestOptions): Promise<T> {
     try {
-      const res = await this.instance.get<T>(url, this.mapOptions(options));
+      const res = await this.instance.get<T>(url, await this.mapOptions(options)); // ← await aquí
       return res.data as T;
     } catch (error) {
       if (options?.fallback) {
@@ -33,7 +56,7 @@ export class AxiosHttpService implements HttpService {
       const res = await this.instance.post<T>(
         url,
         body,
-        this.mapOptions(options),
+        await this.mapOptions(options), // ← await aquí
       );
       return res.data as T;
     } catch (error) {
@@ -54,20 +77,22 @@ export class AxiosHttpService implements HttpService {
     return res.data as T;
   }
 
-  private mapOptions(options?: HttpRequestOptions): AxiosRequestConfig {
+  private async mapOptions(options?: HttpRequestOptions): Promise<AxiosRequestConfig> { // ← async aquí
+    const tokenResult = await getArsosToken(); // ← await aquí
+
     const config: AxiosRequestConfig = {
       headers: {
-        Authorization:
-          "Bearer eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJyYmVybmFsLmJlcm11ZGV6QGdyZWVuZWFnbGVzb2x1dGlvbnMuY29tIiwidXNlcklkIjoiNDQzMmQwMDAtNjkyMi0xMWVmLTgzMmYtMWRmMjBiYmRiMzUzIiwic2NvcGVzIjpbIlRFTkFOVF9BRE1JTiJdLCJzZXNzaW9uSWQiOiJiOGZiOTIzOS03ZDE2LTQ5ZjAtOTM3My1kNDY5N2UyMmM0NjYiLCJpc3MiOiJ0aGluZ3Nib2FyZC5pbyIsImlhdCI6MTc1OTIzNjI4MSwiZXhwIjoxNzU5MjQ1MjgxLCJmaXJzdE5hbWUiOiJSYWZhIiwibGFzdE5hbWUiOiJCZXJuYWwiLCJlbmFibGVkIjp0cnVlLCJpc1B1YmxpYyI6ZmFsc2UsInRlbmFudElkIjoiOTRhMDhhMTAtNWI0YS0xMWVkLTlmYjgtZjNiYjllMTFiNjcxIiwiY3VzdG9tZXJJZCI6IjEzODE0MDAwLTFkZDItMTFiMi04MDgwLTgwODA4MDgwODA4MCJ9.nAOXELRKHjhYQaPgSiNkcOez1Cx3GTlVFFsHyiYv_thyaTyc9pdIxw4JDNu1fyR2JuyE1C7Aw69TNGQgAgJqcQ",
+        Authorization: tokenResult.success ? `Bearer ${tokenResult.token}` : '', // ← manejar el caso de error
       },
     };
+
     if (!options) return config;
 
     if (options.params) {
       config.params = options.params as Record<string, unknown>;
     }
     if (options.headers) {
-      config.headers = options.headers;
+      config.headers = { ...config.headers, ...options.headers }; // ← merge headers
     }
     if (options.responseType) {
       config.responseType = options.responseType as ResponseType;

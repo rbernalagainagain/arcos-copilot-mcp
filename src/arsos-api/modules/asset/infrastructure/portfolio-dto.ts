@@ -1,4 +1,4 @@
-import { DeviceDto } from './device/device-dto';
+import type { DeviceDto } from './device/device-dto';
 
 export interface PortfolioDto {
   tenant: {

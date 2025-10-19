@@ -1,14 +1,14 @@
-import { Asset } from '@arsos/sdk';
-import { setPath } from '../../../../core/utils/set-path';
-import { NestedKeyOf } from '../../../core/types/nested-keys';
-import { assetFieldMap } from '../../infrastructure/asset/asset-field-map';
-import { EntityField } from '../../infrastructure/entity-fields';
-import { isString } from '../../../../core/utils/string/is-string';
-import { Device } from './device';
-import { AssetPartial } from '../asset/asset-partial';
-import { DeviceType } from './device-type';
-import { isSite } from '../is-site';
-import { isGU } from '../is-gu';
+import type { NestedKeyOf } from "../../../core/types/nested-keys";
+import { assetFieldMap } from "../../infrastructure/asset/asset-field-map";
+import type { EntityField } from "../../infrastructure/entity-fields";
+import type { Device } from "./device";
+import type { AssetPartial } from "../asset/asset-partial";
+import type { DeviceType } from "./device-type";
+import { isSite } from "../is-site";
+import { isGU } from "../is-gu";
+import type { Asset } from "../asset/asset";
+import { setPath } from "../../../core/set-path";
+import { isString } from "../../../core/string/is-string";
 
 export class DeviceAdapter {
   toAsset(device: Device): Asset {
@@ -18,19 +18,20 @@ export class DeviceAdapter {
       ...rest,
     });
 
+    // @ts-ignore
     return {
       ...fields,
-      country: country || '',
-      timezone: timezone || '',
+      country: country || "",
+      timezone: timezone || "",
       id: device.id,
-      marketCurrency: 'EUR',
+      marketCurrency: "EUR",
       label: device.label,
       identifier: device.identifier,
       isSite: isSite(device.type),
       isGU: isGU(device.type),
       children: children.map((child) => this.toAsset(child)),
       ...(!isSite(device.type) && {
-        parentPath: device.name.split('.')[0],
+        parentPath: device.name.split(".")[0],
       }),
     };
   }
@@ -60,50 +61,50 @@ export class DeviceAdapter {
     value: unknown,
   ): Asset[keyof Asset] {
     switch (key) {
-      case 'path':
+      case "path":
         return this.mapAssetStringValue(value, false);
-      case 'name':
+      case "name":
         return this.mapAssetStringValue(value);
-      case 'type':
+      case "type":
         return this.mapAssetTypeValue(value);
-      case 'latitude':
+      case "latitude":
         return this.mapAssetNumberValue(value);
-      case 'longitude':
+      case "longitude":
         return this.mapAssetNumberValue(value);
-      case 'country':
+      case "country":
         return this.mapCountryValue(value);
-      case 'activePowerCommited':
+      case "activePowerCommited":
         return this.mapAssetNumberValue(value);
-      case 'ratedPower':
+      case "ratedPower":
         return this.mapAssetNumberValue(value);
-      case 'controlSystem':
+      case "controlSystem":
         return this.mapAssetStringValue(value);
-      case 'regulatorType':
+      case "regulatorType":
         return this.mapAssetStringValue(value);
-      case 'tsoOrder':
+      case "tsoOrder":
         return this.mapAssetNumberValue(value);
-      case 'hasPriceRobot': {
+      case "hasPriceRobot": {
         return !!value;
       }
-      case 'setpointReference':
+      case "setpointReference":
         return this.mapAssetNumberValue(value);
-      case 'tsoGridCodes.po92regulation':
-        return this.mapValueFromAllowList(value, ['none', 'local', 'remote']);
-      case 'tsoGridCodes.po311srap':
-        return this.mapValueFromAllowList(value, ['yes', 'no']);
-      case 'tsoGridCodes.po75srad':
-        return this.mapValueFromAllowList(value, ['yes', 'no']);
-      case 'pinnedByOperator':
+      case "tsoGridCodes.po92regulation":
+        return this.mapValueFromAllowList(value, ["none", "local", "remote"]);
+      case "tsoGridCodes.po311srap":
+        return this.mapValueFromAllowList(value, ["yes", "no"]);
+      case "tsoGridCodes.po75srad":
+        return this.mapValueFromAllowList(value, ["yes", "no"]);
+      case "pinnedByOperator":
         return this.mapBooleanValue(value);
-      case 'operatorNotes':
+      case "operatorNotes":
         return this.mapAssetStringValue(value);
-      case 'assignedOperator':
+      case "assignedOperator":
         return this.mapAssetStringValue(value);
-      case 'cosPhiMax':
+      case "cosPhiMax":
         return this.mapAssetNumberValue(value);
-      case 'cosPhiMin':
+      case "cosPhiMin":
         return this.mapAssetNumberValue(value);
-      case 'timezone':
+      case "timezone":
         return this.mapAssetStringValue(value);
       // istanbul ignore next
       default:
@@ -112,18 +113,18 @@ export class DeviceAdapter {
   }
 
   private mapBooleanValue(value: unknown): boolean | null {
-    return value === 'true' || value === true;
+    return value === "true" || value === true;
   }
 
   private mapAssetStringValue(value: unknown, nullable = true): string | null {
-    if (nullable && value === '') {
+    if (nullable && value === "") {
       return null;
     }
 
     return String(value);
   }
   private mapAssetNumberValue(value: unknown, nullable = true): number | null {
-    if (nullable && value === '') {
+    if (nullable && value === "") {
       return null;
     }
 

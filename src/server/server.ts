@@ -1,8 +1,8 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
-import { PortfolioTools } from "./tools/portfolio-tools";
-import { RandomTools } from "./tools/random-tools";
-import { startExpressApp } from "../utils/utils";
+import { PortfolioTools } from "./tools/portfolio-tools.js";
+import { RandomTools } from "./tools/random-tools.js";
+import { startExpressApp, stopExpressApp } from "../utils/utils.js";
 
 const server = new McpServer({
   name: "Arsos Copilot",
@@ -12,8 +12,23 @@ const server = new McpServer({
 
 startExpressApp();
 
-RandomTools.start(server);
-new PortfolioTools(server).start();
+fetch("http://localhost:3000/").catch((error) => {
+  console.error("Error fetching portfolio:", error);
+});
 
-const transport = new StdioServerTransport();
-await server.connect(transport);
+process.on("SIGINT", () => {
+  console.error("[MCP Server] Received SIGINT, shutting down...");
+  stopExpressApp();
+  process.exit(0);
+});
+
+process.on("SIGTERM", () => {
+  console.error("[MCP Server] Received SIGTERM, shutting down...");
+  stopExpressApp();
+  process.exit(0);
+});
+
+RandomTools.start(server);
+PortfolioTools.start(server);
+
+await server.connect(new StdioServerTransport());

@@ -1,5 +1,5 @@
-import { BehaviorSubject, Observable } from 'rxjs';
-import { distinctUntilChanged, filter, switchMap } from 'rxjs/operators';
+import { BehaviorSubject, Observable } from "rxjs";
+import { distinctUntilChanged, filter, switchMap } from "rxjs/operators";
 
 export abstract class StoreLocal<T extends object> {
   private readonly state: BehaviorSubject<T>;

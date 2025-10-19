@@ -1,4 +1,4 @@
-import { PortfolioRepository } from '../domain/portfolio.repository';
+import type { PortfolioRepository } from "../domain/portfolio.repository";
 
 export class PortfolioService {
   constructor(private readonly portfolioRepository: PortfolioRepository) {}

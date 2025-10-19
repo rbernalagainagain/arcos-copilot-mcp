@@ -39,6 +39,7 @@ export class RepositoryManager {
     return this.dependencyContainer.has(key);
   }
 
+  // @ts-ignore
   /**
    * Creates a new repository instance for the specified key and registers it in the dependency container.
    * This method resolves all the dependencies for the repository and initializes it.

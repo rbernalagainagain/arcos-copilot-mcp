@@ -1,9 +1,9 @@
-import { Adapter } from '../../core/types/adapter';
-import { Portfolio } from '../domain/portfolio';
-import { PortfolioDto } from './portfolio-dto';
-import { DeviceDto } from './device/device-dto';
-import { Device } from '../domain/device/device';
-import { DeviceType } from '../domain/device/device-type';
+import type { Adapter } from "../../core/types/adapter";
+import type { Portfolio } from "../domain/portfolio";
+import type { PortfolioDto } from "./portfolio-dto";
+import type { DeviceDto } from "./device/device-dto";
+import type { Device } from "../domain/device/device";
+import type { DeviceType } from "../domain/device/device-type";
 
 export class PortfolioAdapter implements Adapter<Portfolio, PortfolioDto> {
   private readonly deviceMap = new Map<string, DeviceDto>();
@@ -11,6 +11,16 @@ export class PortfolioAdapter implements Adapter<Portfolio, PortfolioDto> {
   private readonly relationsMap = new Map<string, string[]>();
 
   toModel(dto: PortfolioDto): Portfolio {
+    if (!dto) {
+      throw new Error("PortfolioDto is null or undefined");
+    }
+    if (!dto.devices) {
+      throw new Error("PortfolioDto.devices is null or undefined. Received: " + JSON.stringify(dto));
+    }
+    if (!dto.relations) {
+      throw new Error("PortfolioDto.relations is null or undefined. Received: " + JSON.stringify(dto));
+    }
+    
     dto.devices.forEach((device) => {
       this.deviceMap.set(device.id, device);
     });
@@ -57,7 +67,7 @@ export class PortfolioAdapter implements Adapter<Portfolio, PortfolioDto> {
 
   private buildHierarchy(deviceId: string): Device {
     const device = this.deviceMap.get(deviceId);
-    if (device?.name === 'SOLAR_Alarcos') {
+    if (device?.name === "SOLAR_Alarcos") {
       // eslint-disable-next-line @typescript-eslint/ban-ts-comment
       // @ts-expect-error
       return null;
@@ -78,12 +88,12 @@ export class PortfolioAdapter implements Adapter<Portfolio, PortfolioDto> {
     };
   }
 
-  private parseDeviceName(device: DeviceDto): Pick<Device, 'identifier'> {
-    const nameParts = device.name.split('.');
+  private parseDeviceName(device: DeviceDto): Pick<Device, "identifier"> {
+    const nameParts = device.name.split(".");
     return {
       // site: nameParts.length > 1 ? nameParts[0] : nameParts[0],
       identifier:
-        nameParts.length > 2 ? nameParts.slice(2).join('.') : device.name,
+        nameParts.length > 2 ? nameParts.slice(2).join(".") : device.name,
     };
   }
 }

@@ -1,4 +1,4 @@
-import { DeviceType } from './device-type';
+import type { DeviceType } from "./device-type";
 
 type DeviceId = string;
 

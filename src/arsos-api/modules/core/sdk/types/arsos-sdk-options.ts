@@ -1,9 +1,5 @@
-import type { HttpService } from '@arsos/sdk';
-
-import { RealtimeConfig } from './realtime-config';
+import type { HttpService } from "../../types/http.service";
 
 export interface ArsosSdkOptions {
   httpService: HttpService;
-  storage?: 'localStorage' | 'sessionStorage' | 'indexedDB';
-  realtimeConfig?: RealtimeConfig;
 }

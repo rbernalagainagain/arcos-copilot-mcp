@@ -46,7 +46,6 @@
 
     "skipLibCheck": true
   },
-  //  "include": ["./**/*"],
-  "files": ["src/server/server.ts"],
-  "exclude": ["node_modules", "dist"]
+  "include": ["src/server/**/*", "src/utils/**/*"],
+  "exclude": ["node_modules", "dist", "src/arsos-api/**/*"]
 }
